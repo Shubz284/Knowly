@@ -1,12 +1,12 @@
 import type { Metadata } from 'next'
 import { ClerkProvider } from '@clerk/nextjs'
-import { Plus_Jakarta_Sans } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 import { Suspense } from 'react'
 
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+const plusJakarta = localFont({
+  src: '../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2',
+  weight: '200 800',
   variable: '--font-sans',
 })
 
@@ -64,7 +64,16 @@ export default function RootLayout({
       }}
     >
       <html lang="en" className={plusJakarta.variable} suppressHydrationWarning>
-        <body className={`${plusJakarta.className} min-h-screen bg-background text-foreground antialiased selection:bg-accent selection:text-accent-foreground`}>
+        <head>
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `try { const theme = localStorage.getItem("knowly-theme"); document.documentElement.classList.toggle("dark", theme ? theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) } catch {}`,
+            }}
+          />
+        </head>
+        <body
+          className={`${plusJakarta.className} min-h-screen bg-background text-foreground antialiased selection:bg-accent selection:text-accent-foreground`}
+        >
           <Suspense fallback={<AppLoadingSkeleton />}>{children}</Suspense>
         </body>
       </html>
