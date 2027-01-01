@@ -1,3 +1,4 @@
+import { KnowlyLogo } from './knowly-logo'
 import Link from 'next/link'
 import {
   ArrowDown,
@@ -16,15 +17,7 @@ import './landing.css'
 function Brand() {
   return (
     <a href="#top" className="kl-brand" aria-label="Knowly home">
-      <svg
-        width="32"
-        height="32"
-        viewBox="0 0 32 32"
-        fill="currentColor"
-        aria-hidden
-      >
-        <path d="M2 4h8v24H2zM12 15V6l15-4v9zM12 17l15 4v9l-15-5z" />
-      </svg>
+      <KnowlyLogo className="size-8" />
       Knowly
     </a>
   )
