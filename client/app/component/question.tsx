@@ -79,7 +79,7 @@ export function Question({ text, disabled, onSend }: QuestionProps) {
 
   return (
     <>
-      <div className="max-w-[85%] sm:max-w-[75%] rounded-xl px-4 py-3 bg-[#e4f9bd] text-[#172309] text-base font-[550] tracking-normal dark:bg-accent dark:text-accent-foreground dark:text-[15.5px] dark:font-normal dark:tracking-[inherit] leading-[1.5] whitespace-pre-wrap">
+      <div className="max-w-[85%] sm:max-w-[75%] rounded-xl px-4 py-3 bg-[#e4f9bd] text-[#172309] dark:bg-accent dark:text-accent-foreground text-[15.5px] leading-[1.5] whitespace-pre-wrap">
         {text}
       </div>
       <div className="flex items-center mt-1 text-muted-foreground">
