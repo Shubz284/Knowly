@@ -1,5 +1,6 @@
 'use client'
 
+import { KnowlyLogo } from './knowly-logo'
 import { useState } from 'react'
 import {
   AlertCircle,
@@ -7,7 +8,9 @@ import {
   Loader2,
   MessageSquare,
   RotateCcw,
-  Send,
+  ArrowUp,
+  Paperclip,
+  Upload,
   Trash2,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -23,6 +26,8 @@ interface ChatComponentProps {
   isThinking: boolean
   error: ChatError | null
   hasDocuments: boolean
+  pending: boolean
+  onPick: () => void
   onSendMessage: (question: string) => void
   onRetry: () => void
   onClearChat: () => void
@@ -33,6 +38,8 @@ export default function ChatComponent({
   isThinking,
   error,
   hasDocuments,
+  pending,
+  onPick,
   onSendMessage,
   onRetry,
   onClearChat,
@@ -41,7 +48,7 @@ export default function ChatComponent({
 
   const handleSubmit = () => {
     const trimmed = inputValue.trim()
-    if (!trimmed || isThinking) return
+    if (!trimmed || isThinking || !hasDocuments) return
     onSendMessage(trimmed)
     setInputValue('')
   }
@@ -64,14 +71,14 @@ export default function ChatComponent({
       className="flex-1 flex flex-col min-h-0 bg-background"
     >
       {/* Chat Toolbar */}
-      <div className="px-4 sm:px-6 py-3 border-b border-border flex items-center justify-between shrink-0">
+      <div className="px-4 sm:px-6 h-13 border-b border-border flex items-center justify-between shrink-0">
         <div className="flex items-center gap-2">
           <MessageSquare
             className="size-[18px] text-muted-foreground"
             strokeWidth={1.5}
             aria-hidden="true"
           />
-          <h2 className="text-[17px] font-medium text-foreground">
+          <h2 className="text-[15px] font-medium text-foreground">
             Conversation
           </h2>
         </div>
@@ -83,7 +90,11 @@ export default function ChatComponent({
             onClick={onClearChat}
             className="h-11 px-3 text-[13.5px] text-muted-foreground hover:text-foreground gap-1.5 rounded-lg"
           >
-            <Trash2 className="size-[16px]" strokeWidth={1.5} aria-hidden="true" />
+            <Trash2
+              className="size-[16px]"
+              strokeWidth={1.5}
+              aria-hidden="true"
+            />
             <span>Clear chat</span>
           </Button>
         )}
@@ -92,27 +103,98 @@ export default function ChatComponent({
       {/* Scrollable Message List */}
       <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-6">
         {messages.length === 0 && !isThinking && !error ? (
-          <div className="h-full flex flex-col items-center justify-center text-center max-w-md mx-auto py-12">
-            <div className="size-11 rounded-xl bg-secondary flex items-center justify-center text-muted-foreground mb-4">
-              <FileText className="size-[18px]" strokeWidth={1.5} aria-hidden="true" />
-            </div>
-            <h3 className="text-[20px] font-medium text-foreground mb-1.5">
-              No messages yet
+          <div className="welcome">
+            <svg
+              className="papers"
+              aria-hidden
+              viewBox="0 0 154 120"
+              fill="none"
+              strokeWidth="1.5"
+            >
+              <g transform="rotate(-15 64 65)">
+                <rect
+                  x="23"
+                  y="14"
+                  width="78"
+                  height="94"
+                  rx="8"
+                  fill="var(--lime)"
+                  stroke="#98c441"
+                />
+                <path
+                  d="M34 33h44M34 41h27M34 49h55"
+                  stroke="#608616"
+                  strokeLinecap="round"
+                />
+              </g>
+              <g transform="rotate(10 93 62)">
+                <rect
+                  x="54"
+                  y="14"
+                  width="78"
+                  height="96"
+                  rx="8"
+                  fill="var(--paper)"
+                  stroke="var(--rule)"
+                />
+                <path
+                  d="M68 34h29"
+                  stroke="var(--ink)"
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                />
+                <path d="M65 64h46" stroke="var(--lime)" strokeWidth="10" />
+                <path
+                  d="M67 46h52M67 55h47M67 75h52M67 84h32"
+                  stroke="var(--sub)"
+                  strokeLinecap="round"
+                />
+                <path d="M68 64h39" stroke="#34470d" />
+                <path
+                  d="M111 14v15a5 5 0 0 0 10 0V12a7 7 0 0 0-14 0v2"
+                  stroke="var(--sub)"
+                  strokeWidth="2.5"
+                />
+              </g>
+            </svg>
+            <h3>
+              {hasDocuments ? (
+                <>
+                  Ask your <em>PDFs.</em>
+                </>
+              ) : pending ? (
+                <>
+                  Preparing your <em>PDFs.</em>
+                </>
+              ) : (
+                <>
+                  Start with a <em>PDF.</em>
+                </>
+              )}
             </h3>
-            <p className="text-[14px] text-muted-foreground mb-6">
+            <p className="text-[15px] text-muted-foreground max-w-sm text-balance">
               {hasDocuments
-                ? 'Ask a question about your uploaded PDFs. Answers include page citations.'
-                : 'Upload a PDF document on the left to start asking questions.'}
+                ? 'Ask a question or choose a starting point below.'
+                : pending
+                  ? 'You can ask questions once a document is ready.'
+                  : 'Upload a document to get answers with page references you can check.'}
             </p>
-
+            {!hasDocuments && !pending && (
+              <Button className="h-11 px-5" onClick={onPick}>
+                <Upload /> Upload a PDF
+              </Button>
+            )}
+            {pending && !hasDocuments && (
+              <Loader2 className="animate-spin" aria-label="Loading" />
+            )}
             {hasDocuments && (
-              <div className="w-full space-y-2">
+              <div className="flex flex-wrap justify-center gap-2">
                 {SUGGESTED_QUESTIONS.map((prompt) => (
                   <button
                     key={prompt}
                     type="button"
                     onClick={() => onSendMessage(prompt)}
-                    className="w-full min-h-11 text-left px-4 py-2.5 rounded-xl border border-border bg-card hover:bg-secondary text-[14px] text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="min-h-11 text-left px-4 py-2.5 rounded-xl border border-border bg-card hover:bg-secondary text-[14px] text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     {prompt}
                   </button>
@@ -130,7 +212,14 @@ export default function ChatComponent({
                 }`}
               >
                 <span className="text-[12px] text-muted-foreground mb-1.5 px-1">
-                  {msg.role === 'user' ? 'You' : 'Assistant'}
+                  {msg.role === 'user' ? (
+                    'You'
+                  ) : (
+                    <span className="flex items-center gap-2 text-foreground font-medium text-sm">
+                      <KnowlyLogo className="size-5 text-[var(--signal)]" />
+                      Knowly
+                    </span>
+                  )}
                 </span>
 
                 {msg.role === 'user' ? (
@@ -138,7 +227,7 @@ export default function ChatComponent({
                     {msg.content}
                   </div>
                 ) : (
-                  <div className="w-full rounded-xl border border-border bg-card p-4 sm:p-5 space-y-3">
+                  <div className="w-full space-y-3">
                     <p className="text-[15.5px] leading-[1.6] text-foreground whitespace-pre-wrap">
                       {msg.content}
                     </p>
@@ -154,7 +243,7 @@ export default function ChatComponent({
                         {msg.sources.map((src, idx) => (
                           <span
                             key={`${src.source}-${src.pageNumber}-${idx}`}
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-secondary border border-border font-mono text-[12px] tabular-nums text-foreground"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 max-w-full rounded-md bg-accent border border-border text-[12px] tabular-nums text-foreground"
                           >
                             <FileText
                               className="size-3.5 text-muted-foreground shrink-0"
@@ -216,7 +305,11 @@ export default function ChatComponent({
                   onClick={onRetry}
                   className="min-h-11 px-3 text-[13.5px] shrink-0 gap-1.5 rounded-lg"
                 >
-                  <RotateCcw className="size-3.5" strokeWidth={1.5} aria-hidden="true" />
+                  <RotateCcw
+                    className="size-3.5"
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
                   <span>Retry</span>
                 </Button>
               </div>
@@ -226,11 +319,20 @@ export default function ChatComponent({
       </div>
 
       {/* Fixed Bottom Input Bar */}
-      <div className="border-t border-border bg-background px-4 sm:px-6 py-3 shrink-0">
+      <div className="bg-background px-4 sm:px-6 pb-5 sm:pb-8 pt-2 shrink-0">
         <form
           onSubmit={handleFormSubmit}
           className="max-w-3xl mx-auto flex items-end gap-2"
         >
+          <Button
+            type="button"
+            variant="ghost"
+            className="size-11 text-muted-foreground"
+            aria-label="Attach PDF"
+            onClick={onPick}
+          >
+            <Paperclip />
+          </Button>
           <label htmlFor="chat-question-input" className="sr-only">
             Ask a question about your uploaded PDFs
           </label>
@@ -240,18 +342,23 @@ export default function ChatComponent({
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Ask a question about your PDFs (Enter to send, Shift+Enter for new line)"
-            disabled={isThinking}
-            className="min-h-11 max-h-32 flex-1 resize-none rounded-lg border border-input bg-card px-3.5 py-2.5 text-[15.5px] leading-[1.4] text-foreground placeholder:text-muted-foreground outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring/40 disabled:cursor-not-allowed disabled:opacity-50"
+            placeholder={
+              hasDocuments
+                ? 'Ask about your PDFs…'
+                : pending
+                  ? 'Preparing documents…'
+                  : 'Upload a PDF to begin'
+            }
+            disabled={isThinking || !hasDocuments}
+            className="min-h-11 max-h-32 min-w-0 flex-1 resize-none py-2.5 text-base placeholder:text-muted-foreground outline-none"
           />
           <Button
             type="submit"
-            disabled={!inputValue.trim() || isThinking}
+            disabled={!inputValue.trim() || isThinking || !hasDocuments}
             aria-label="Send question"
-            className="h-11 min-w-11 px-4 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 gap-2 text-[14px] font-medium focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 shrink-0"
+            className="size-11 rounded-xl"
           >
-            <Send className="size-[16px]" strokeWidth={1.5} aria-hidden="true" />
-            <span className="hidden sm:inline">Send</span>
+            <ArrowUp className="size-5" aria-hidden />
           </Button>
         </form>
       </div>

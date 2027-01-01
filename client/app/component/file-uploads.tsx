@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import {
   AlertCircle,
   ChevronDown,
@@ -15,6 +15,9 @@ import { Button } from '@/components/ui/button'
 import type { UploadedDocument } from '@/hooks/useUpload'
 
 interface FileUploadComponentProps {
+  expanded: boolean
+  onToggle: () => void
+  onPick: () => void
   documents: UploadedDocument[]
   isLoadingDocuments?: boolean
   validationError: string | null
@@ -26,6 +29,9 @@ interface FileUploadComponentProps {
 }
 
 export default function FileUploadComponent({
+  expanded,
+  onToggle,
+  onPick,
   documents,
   isLoadingDocuments = false,
   validationError,
@@ -36,17 +42,6 @@ export default function FileUploadComponent({
   onClearAll,
 }: FileUploadComponentProps) {
   const [isDragging, setIsDragging] = useState(false)
-  const [isCollapsed, setIsCollapsed] = useState(false)
-  const fileInputRef = useRef<HTMLInputElement>(null)
-
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
-    if (file) {
-      onUploadFile(file)
-    }
-    e.target.value = ''
-  }
-
   const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault()
     setIsDragging(false)
@@ -59,30 +54,37 @@ export default function FileUploadComponent({
   return (
     <aside
       aria-label="Documents"
-      className="w-full lg:w-80 xl:w-96 shrink-0 bg-sidebar border-b lg:border-b-0 lg:border-r border-border flex flex-col lg:h-full"
+      className="w-full lg:w-80 max-lg:max-h-[45dvh] shrink-0 bg-sidebar border-b lg:border-b-0 lg:border-r border-border flex flex-col lg:h-full"
     >
       {/* Mobile collapsible header */}
-      <div className="flex items-center justify-between px-4 py-2 lg:px-5 lg:py-4 border-b border-border">
+      <div className="flex items-center justify-between px-4 py-0 lg:px-5 relative h-13 shrink-0 border-b border-border">
+        <div className="flex items-center gap-2">
+          <h2 className="text-[15px] font-medium text-foreground">Documents</h2>
+          <span className="font-mono text-[12px] tabular-nums text-muted-foreground bg-muted px-2 py-0.5 rounded">
+            {documents.length}
+          </span>
+        </div>
         <button
           type="button"
-          onClick={() => setIsCollapsed((prev) => !prev)}
-          aria-expanded={!isCollapsed}
+          onClick={onToggle}
+          aria-label="Toggle documents"
+          aria-expanded={expanded}
           aria-controls="documents-panel-body"
-          className="lg:pointer-events-none flex items-center justify-between w-full min-h-11 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md"
+          className="lg:hidden absolute inset-0 flex items-center justify-end pr-4 min-h-11 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md"
         >
-          <div className="flex items-center gap-2">
-            <h2 className="text-[17px] font-medium text-foreground">
-              Documents
-            </h2>
-            <span className="font-mono text-[12px] tabular-nums text-muted-foreground bg-muted px-2 py-0.5 rounded">
-              {documents.length}
-            </span>
-          </div>
           <span className="lg:hidden text-muted-foreground p-2">
-            {isCollapsed ? (
-              <ChevronDown className="size-[18px]" strokeWidth={1.5} aria-hidden="true" />
+            {!expanded ? (
+              <ChevronDown
+                className="size-[18px]"
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
             ) : (
-              <ChevronUp className="size-[18px]" strokeWidth={1.5} aria-hidden="true" />
+              <ChevronUp
+                className="size-[18px]"
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
             )}
           </span>
         </button>
@@ -91,7 +93,7 @@ export default function FileUploadComponent({
       {/* Panel body */}
       <div
         id="documents-panel-body"
-        className={`${isCollapsed ? 'hidden lg:flex' : 'flex'} flex-col flex-1 min-h-0 p-4 lg:p-5 gap-4 overflow-y-auto`}
+        className={`${!expanded ? 'hidden lg:flex' : 'flex'} flex-col lg:flex-1 min-h-0 p-4 lg:p-5 gap-4 overflow-y-auto`}
       >
         {/* Drag and Drop Upload Zone */}
         <div
@@ -101,42 +103,19 @@ export default function FileUploadComponent({
           }}
           onDragLeave={() => setIsDragging(false)}
           onDrop={handleDrop}
-          className={`rounded-xl border border-dashed p-5 flex flex-col items-center text-center gap-3 transition-colors ${
-            isDragging
-              ? 'border-primary bg-secondary'
-              : 'border-border bg-card'
-          }`}
+          className={`shrink-0 rounded-xl border border-dashed p-4 flex flex-col items-center text-center gap-2 transition-colors ${isDragging ? 'border-ring bg-accent' : 'border-border bg-card'}`}
         >
-          <div className="size-10 rounded-lg bg-secondary flex items-center justify-center text-foreground">
-            <Upload className="size-[18px]" strokeWidth={1.5} aria-hidden="true" />
-          </div>
-
-          <div className="space-y-1">
-            <p className="text-[14px] font-medium text-foreground">
-              Drop a PDF here
-            </p>
-            <p className="text-[13px] text-muted-foreground">
-              PDF only, up to 25 MB
-            </p>
-          </div>
-
-          <input
-            ref={fileInputRef}
-            id="pdf-file-input"
-            type="file"
-            accept="application/pdf,.pdf"
-            onChange={handleFileChange}
-            className="sr-only"
-          />
-
           <Button
             type="button"
-            variant="default"
-            onClick={() => fileInputRef.current?.click()}
-            className="min-h-11 px-4 text-[14px] font-medium rounded-lg focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            onClick={onPick}
+            variant={documents.length ? 'default' : 'secondary'}
+            className="w-full h-11"
           >
-            Select PDF
+            <Upload /> Upload PDF
           </Button>
+          <p className="text-[13px] text-muted-foreground">
+            Or drop a PDF here · Up to 25 MB
+          </p>
         </div>
 
         {/* Upload Validation Error Banner */}
@@ -164,12 +143,12 @@ export default function FileUploadComponent({
           </div>
         )}
 
-        {/* Document List Header */}
-        <div className="flex items-center justify-between pt-1">
-          <span className="text-[13.5px] font-medium text-muted-foreground">
-            Uploaded files
-          </span>
-          {documents.length > 0 && (
+        {documents.length > 0 && (
+          <div className="flex items-center justify-between pt-1">
+            <span className="text-[13.5px] font-medium text-muted-foreground">
+              Uploaded files
+            </span>
+
             <button
               type="button"
               onClick={onClearAll}
@@ -177,12 +156,16 @@ export default function FileUploadComponent({
             >
               Clear all
             </button>
-          )}
-        </div>
+          </div>
+        )}
 
         {/* Document List, Loading Skeleton, or Empty State */}
         {isLoadingDocuments && documents.length === 0 ? (
-          <div className="space-y-2" aria-label="Loading documents" role="status">
+          <div
+            className="space-y-2"
+            aria-label="Loading documents"
+            role="status"
+          >
             {[0, 1].map((idx) => (
               <div
                 key={idx}
@@ -200,19 +183,9 @@ export default function FileUploadComponent({
             ))}
           </div>
         ) : documents.length === 0 ? (
-          <div className="rounded-xl border border-border bg-card p-6 text-center space-y-1.5">
-            <FileText
-              className="size-[18px] text-muted-foreground mx-auto mb-2"
-              strokeWidth={1.5}
-              aria-hidden="true"
-            />
-            <p className="text-[14px] font-medium text-foreground">
-              No documents yet
-            </p>
-            <p className="text-[13px] text-muted-foreground">
-              Upload a PDF to start asking grounded questions
-            </p>
-          </div>
+          <p className="hidden lg:block text-center text-sm text-muted-foreground px-5 mt-4">
+            Your uploaded files will appear here.
+          </p>
         ) : (
           <ul className="space-y-2" aria-label="Uploaded PDF list">
             {documents.map((doc) => (
@@ -247,7 +220,11 @@ export default function FileUploadComponent({
                     aria-label={`Delete ${doc.filename}`}
                     className="h-11 w-11 p-0 shrink-0 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-lg focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    <Trash2 className="size-[16px]" strokeWidth={1.5} aria-hidden="true" />
+                    <Trash2
+                      className="size-[16px]"
+                      strokeWidth={1.5}
+                      aria-hidden="true"
+                    />
                   </Button>
                 </div>
 
@@ -306,7 +283,8 @@ export default function FileUploadComponent({
                           aria-hidden="true"
                         />
                         <span className="text-[12px] text-foreground font-medium truncate">
-                          Failed{doc.errorMessage ? ` · ${doc.errorMessage}` : ''}
+                          Failed
+                          {doc.errorMessage ? ` · ${doc.errorMessage}` : ''}
                         </span>
                       </div>
                       <Button
@@ -316,7 +294,11 @@ export default function FileUploadComponent({
                         aria-label={`Retry upload for ${doc.filename}`}
                         className="min-h-11 px-2.5 text-[12px] text-foreground hover:bg-secondary gap-1.5 shrink-0 rounded-md"
                       >
-                        <RotateCcw className="size-3.5" strokeWidth={1.5} aria-hidden="true" />
+                        <RotateCcw
+                          className="size-3.5"
+                          strokeWidth={1.5}
+                          aria-hidden="true"
+                        />
                         <span>Retry</span>
                       </Button>
                     </div>

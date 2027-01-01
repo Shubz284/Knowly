@@ -1,0 +1,110 @@
+.workspace {
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --muted-foreground: var(--sub);
+  --card: var(--paper);
+  --border: var(--rule);
+  --input: var(--rule);
+  --sidebar: var(--shade);
+  --secondary: var(--shade);
+  --muted: color-mix(in srgb, var(--ink) 7%, var(--bg));
+  --primary: var(--lime);
+  --primary-foreground: #14180a;
+  --accent: color-mix(in srgb, var(--lime) 16%, var(--paper));
+  --accent-foreground: var(--ink);
+  --ring: var(--signal);
+  --success: var(--signal);
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+.workspace button:not(:disabled) {
+  cursor: pointer;
+}
+.workspace button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.workspace :is(section, aside) {
+  min-width: 0;
+}
+.workspace .welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  text-align: center;
+  gap: 18px;
+  padding: 16px 0;
+  isolation: isolate;
+  position: relative;
+}
+.workspace .welcome:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(ellipse, #000, transparent 72%);
+}
+.workspace .welcome h3 {
+  font-size: clamp(36px, 4vw, 58px);
+  letter-spacing: -0.06em;
+  line-height: 1.05;
+  font-weight: 480;
+}
+.workspace .welcome em {
+  font:
+    italic 1.12em/1 'Instrument Serif',
+    serif;
+  letter-spacing: -0.025em;
+  text-decoration: underline var(--signal) 0.055em;
+  text-underline-offset: 0.09em;
+}
+.workspace .papers {
+  width: 134px;
+  filter: drop-shadow(0 6px 7px #0002);
+}
+.workspace form {
+  box-shadow: var(--shadow);
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  background: var(--paper);
+  padding: 9px;
+}
+.workspace form:focus-within {
+  border-color: var(--signal);
+}
+.workspace textarea {
+  field-sizing: content;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .workspace .papers {
+    animation: kl-enter 0.5s ease-out;
+  }
+}
+@media (max-height: 650px) {
+  .workspace .papers {
+    display: none;
+  }
+}
+
+.workspace section[aria-label='Document chat'] {
+  container-type: size;
+}
+@container (height < 460px) {
+  .workspace .welcome {
+    gap: 10px;
+    padding: 0;
+  }
+  .workspace .papers,
+  .workspace .welcome:has(button + button) p {
+    display: none;
+  }
+  .workspace .welcome h3 {
+    font-size: 30px;
+  }
+}

@@ -1,14 +1,18 @@
-import Image from 'next/image'
-
-export function KnowlyLogo({ className = '' }: { className?: string }) {
+export function KnowlyLogo({
+  className = 'size-6 text-[var(--signal,#83bc12)]',
+}: {
+  className?: string
+}) {
   return (
-    <Image
-      src="/knowly.png"
-      alt="Knowly"
-      width={24}
-      height={24}
-      className={`size-6 rounded-md object-contain shrink-0 ${className}`}
-      priority
-    />
+    <svg
+      className={className}
+      width="32"
+      height="32"
+      viewBox="0 0 32 32"
+      fill="currentColor"
+      aria-hidden
+    >
+      <path d="M2 4h8v24H2zM12 15V6l15-4v9zM12 17l15 4v9l-15-5z" />
+    </svg>
   )
 }
