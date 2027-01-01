@@ -1,4 +1,4 @@
-.signup-page {
+.auth-page {
   position: relative;
   isolation: isolate;
   display: flex;
@@ -6,7 +6,7 @@
   min-height: 100svh;
 }
 
-.signup-main {
+.auth-main {
   width: min(89%, 1280px);
   margin: auto;
   padding: 1rem 0 3rem;
@@ -15,41 +15,41 @@
   align-items: center;
 }
 
-.signup-form {
+.auth-form {
   min-width: 0;
   padding-right: 8%;
 }
 
-.signup-form h1 {
+.auth-form h1 {
   font-size: clamp(2rem, 5vw, 4.6rem);
   font-weight: 500;
   letter-spacing: -.045em;
   line-height: 1;
 }
 
-.signup-form em {
+.auth-form em {
   display: block;
   font: italic 1.22em/.95 'Instrument Serif', serif;
   letter-spacing: -.02em;
   color: #547a09;
 }
 
-.dark .signup-form em { color: var(--lime); }
+.dark .auth-form em { color: var(--lime); }
 
-.signup-form > p {
+.auth-form > p {
   margin: 1.4rem 0 clamp(2rem, 4vw, 4rem);
   color: var(--sub);
   font-size: clamp(1rem, 1.55vw, 1.35rem);
 }
 
-.signup-preview {
+.auth-preview {
   position: relative;
   container-type: inline-size;
   aspect-ratio: 1.12;
   letter-spacing: -.025em;
 }
 
-.signup-preview::before {
+.auth-preview::before {
   content: '';
   position: absolute;
   inset: -10%;
@@ -61,7 +61,7 @@
   mask-image: radial-gradient(ellipse, black 45%, transparent 74%);
 }
 
-.signup-report {
+.auth-report {
   position: absolute;
   left: 8%;
   top: 14%;
@@ -78,7 +78,7 @@
   letter-spacing: 0;
 }
 
-.signup-report h2 {
+.auth-report h2 {
   font-size: 4.4cqw;
   letter-spacing: -.025em;
   font-weight: 500;
@@ -86,19 +86,19 @@
   margin-bottom: .7cqw;
 }
 
-.signup-report section {
+.auth-report section {
   margin-top: 3cqw;
   padding-top: 2.6cqw;
   border-top: 1px solid #ffffff30;
 }
 
-.signup-report h3 {
+.auth-report h3 {
   font-size: 2.4cqw;
   margin-bottom: 1.5cqw;
   color: white;
 }
 
-.signup-report mark {
+.auth-report mark {
   display: inline-block;
   background: var(--lime);
   color: #101210;
@@ -108,12 +108,12 @@
   letter-spacing: -.03em;
 }
 
-.signup-report p {
+.auth-report p {
   width: 75%;
   margin-top: 1cqw;
 }
 
-.signup-chart {
+.auth-chart {
   display: flex;
   height: 16cqw;
   align-items: end;
@@ -123,7 +123,7 @@
   margin: 2cqw 2cqw 0;
 }
 
-.signup-chart span {
+.auth-chart span {
   width: 16%;
   display: flex;
   justify-content: center;
@@ -135,7 +135,7 @@
   font-weight: 600;
 }
 
-.signup-question, .signup-preview figcaption {
+.auth-question, .auth-preview figcaption {
   position: absolute;
   border-radius: 2.4cqw;
   color: #111;
@@ -144,7 +144,7 @@
   box-shadow: 0 2cqw 4cqw #0004;
 }
 
-.signup-question {
+.auth-question {
   top: 2%;
   right: 12%;
   background: #cbfa56;
@@ -152,7 +152,7 @@
   font-size: 2.95cqw;
 }
 
-.signup-arrow {
+.auth-arrow {
   position: absolute;
   width: 7%;
   right: 17%;
@@ -160,7 +160,7 @@
   color: var(--signal);
 }
 
-.signup-preview figcaption {
+.auth-preview figcaption {
   top: 37%;
   right: 0;
   padding: 2.5cqw 3.2cqw;
@@ -168,7 +168,7 @@
   background: #fafafa;
 }
 
-.signup-preview figcaption span {
+.auth-preview figcaption span {
   display: flex;
   width: fit-content;
   align-items: center;
@@ -181,31 +181,31 @@
   font-size: 2.55cqw;
 }
 
-.signup-preview svg.lucide { width: 3cqw; height: auto; }
+.auth-preview svg.lucide { width: 3cqw; height: auto; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .signup-preview figcaption { animation: signup-float 5s ease-in-out infinite alternate; }
-  .signup-report mark { animation: signup-highlight 1s ease-out; }
+  .auth-preview figcaption { animation: auth-float 5s ease-in-out infinite alternate; }
+  .auth-report mark { animation: auth-highlight 1s ease-out; }
 }
 
-@keyframes signup-float {
+@keyframes auth-float {
   to { translate: 0 -1cqw; }
 }
 
-@keyframes signup-highlight {
+@keyframes auth-highlight {
   from { clip-path: inset(0 100% 0 0); }
   to { clip-path: inset(0); }
 }
 
 @media (max-width: 900px) {
-  .signup-main {
+  .auth-main {
     grid-template-columns: minmax(0, 1fr);
     max-width: 440px;
     gap: 2rem;
     padding: 2rem 0;
   }
 
-  .signup-form { padding-right: 0; }
-  .signup-form h1 { font-size: clamp(2.5rem, 11vw, 3.5rem); }
-  .signup-form > p { margin: 1rem 0 1.75rem; }
+  .auth-form { padding-right: 0; }
+  .auth-form h1 { font-size: clamp(2.5rem, 11vw, 3.5rem); }
+  .auth-form > p { margin: 1rem 0 1.75rem; }
 }
