@@ -1,7 +1,8 @@
 'use client'
 
 import { KnowlyLogo } from './knowly-logo'
-import { useState } from 'react'
+import { Question } from './question'
+import { useLayoutEffect, useRef, useState } from 'react'
 import {
   AlertCircle,
   FileText,
@@ -46,6 +47,84 @@ export default function ChatComponent({
 }: ChatComponentProps) {
   const [inputValue, setInputValue] = useState('')
 
+  const latestTurn = useRef<HTMLDivElement>(null)
+  const latestIndex = Math.max(
+    0,
+    messages.findLastIndex((message) => message.role === 'user'),
+  )
+  const questionId = messages[latestIndex]?.id
+
+  // Reserve room for the new answer and scroll only once per question.
+  useLayoutEffect(() => {
+    if (questionId)
+      latestTurn.current?.scrollIntoView({
+        block: 'start',
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          ? 'instant'
+          : 'smooth',
+      })
+  }, [questionId])
+
+  const renderMessage = (msg: ChatMessage) => (
+    <div
+      key={msg.id}
+      className={`flex flex-col ${
+        msg.role === 'user' ? 'items-end' : 'items-start'
+      }`}
+    >
+      <span className="text-[12px] text-muted-foreground mb-1.5 px-1">
+        {msg.role === 'user' ? (
+          'You'
+        ) : (
+          <span className="flex items-center gap-2 text-foreground font-medium text-sm">
+            <KnowlyLogo className="size-5 text-[var(--signal)]" />
+            Knowly
+          </span>
+        )}
+      </span>
+
+      {msg.role === 'user' ? (
+        <Question
+          text={msg.content}
+          disabled={isThinking || !hasDocuments}
+          onSend={onSendMessage}
+        />
+      ) : (
+        <div className="w-full space-y-3">
+          <p className="text-[15.5px] leading-[1.6] text-foreground whitespace-pre-wrap">
+            {msg.content}
+          </p>
+
+          {msg.sources && msg.sources.length > 0 && (
+            <div
+              className="pt-3 border-t border-border/70 flex flex-wrap items-center gap-2"
+              aria-label="Source citations"
+            >
+              <span className="text-[12px] text-muted-foreground mr-1">
+                Sources
+              </span>
+              {msg.sources.map((src, idx) => (
+                <span
+                  key={`${src.source}-${src.pageNumber}-${idx}`}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 max-w-full rounded-md bg-accent border border-border text-[12px] tabular-nums text-foreground"
+                >
+                  <FileText
+                    className="size-3.5 text-muted-foreground shrink-0"
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
+                  <span>
+                    {src.source} · p. {src.pageNumber}
+                  </span>
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  )
+
   const handleSubmit = () => {
     const trimmed = inputValue.trim()
     if (!trimmed || isThinking || !hasDocuments) return
@@ -59,7 +138,7 @@ export default function ChatComponent({
   }
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
+    if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault()
       handleSubmit()
     }
@@ -203,117 +282,72 @@ export default function ChatComponent({
             )}
           </div>
         ) : (
-          <div className="max-w-3xl mx-auto space-y-6">
-            {messages.map((msg) => (
-              <div
-                key={msg.id}
-                className={`flex flex-col ${
-                  msg.role === 'user' ? 'items-end' : 'items-start'
-                }`}
-              >
-                <span className="text-[12px] text-muted-foreground mb-1.5 px-1">
-                  {msg.role === 'user' ? (
-                    'You'
-                  ) : (
-                    <span className="flex items-center gap-2 text-foreground font-medium text-sm">
-                      <KnowlyLogo className="size-5 text-[var(--signal)]" />
-                      Knowly
-                    </span>
-                  )}
-                </span>
-
-                {msg.role === 'user' ? (
-                  <div className="max-w-[85%] sm:max-w-[75%] rounded-xl px-4 py-3 bg-accent text-accent-foreground text-[15.5px] leading-[1.5] whitespace-pre-wrap">
-                    {msg.content}
-                  </div>
-                ) : (
-                  <div className="w-full space-y-3">
-                    <p className="text-[15.5px] leading-[1.6] text-foreground whitespace-pre-wrap">
-                      {msg.content}
-                    </p>
-
-                    {msg.sources && msg.sources.length > 0 && (
-                      <div
-                        className="pt-3 border-t border-border/70 flex flex-wrap items-center gap-2"
-                        aria-label="Source citations"
-                      >
-                        <span className="text-[12px] text-muted-foreground mr-1">
-                          Sources
-                        </span>
-                        {msg.sources.map((src, idx) => (
-                          <span
-                            key={`${src.source}-${src.pageNumber}-${idx}`}
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1 max-w-full rounded-md bg-accent border border-border text-[12px] tabular-nums text-foreground"
-                          >
-                            <FileText
-                              className="size-3.5 text-muted-foreground shrink-0"
-                              strokeWidth={1.5}
-                              aria-hidden="true"
-                            />
-                            <span>
-                              {src.source} · p. {src.pageNumber}
-                            </span>
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-            ))}
-
-            {/* Assistant Thinking State */}
-            {isThinking && (
-              <div
-                className="flex flex-col items-start"
-                role="status"
-                aria-live="polite"
-              >
-                <span className="text-[12px] text-muted-foreground mb-1.5 px-1">
-                  Assistant
-                </span>
-                <div className="rounded-xl border border-border bg-card px-4 py-3 flex items-center gap-2.5">
-                  <Loader2
-                    className="size-[16px] animate-spin text-muted-foreground"
-                    strokeWidth={1.5}
-                    aria-hidden="true"
-                  />
-                  <span className="text-[14px] text-foreground">
-                    Searching documents...
-                  </span>
-                </div>
+          <div className="max-w-3xl mx-auto h-full">
+            {latestIndex > 0 && (
+              <div className="space-y-6 pb-6">
+                {messages.slice(0, latestIndex).map(renderMessage)}
               </div>
             )}
-
-            {/* Inline Chat Error State */}
-            {error && !isThinking && (
-              <div
-                role="alert"
-                className="rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 flex items-center justify-between gap-3"
-              >
-                <div className="flex items-start gap-2.5 min-w-0">
-                  <AlertCircle
-                    className="size-[18px] text-destructive shrink-0 mt-0.5"
-                    strokeWidth={1.5}
-                    aria-hidden="true"
-                  />
-                  <p className="text-[14px] text-foreground">{error.message}</p>
-                </div>
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={onRetry}
-                  className="min-h-11 px-3 text-[13.5px] shrink-0 gap-1.5 rounded-lg"
+            <div
+              ref={latestTurn}
+              className="min-h-full space-y-6 scroll-mt-6 pb-6"
+            >
+              {messages.slice(latestIndex).map(renderMessage)}
+              {/* Assistant Thinking State */}
+              {isThinking && (
+                <div
+                  className="flex flex-col items-start"
+                  role="status"
+                  aria-live="polite"
                 >
-                  <RotateCcw
-                    className="size-3.5"
-                    strokeWidth={1.5}
-                    aria-hidden="true"
-                  />
-                  <span>Retry</span>
-                </Button>
-              </div>
-            )}
+                  <span className="text-[12px] text-muted-foreground mb-1.5 px-1">
+                    Assistant
+                  </span>
+                  <div className="rounded-xl border border-border bg-card px-4 py-3 flex items-center gap-2.5">
+                    <Loader2
+                      className="size-[16px] animate-spin text-muted-foreground"
+                      strokeWidth={1.5}
+                      aria-hidden="true"
+                    />
+                    <span className="text-[14px] text-foreground">
+                      Searching documents...
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              {/* Inline Chat Error State */}
+              {error && !isThinking && (
+                <div
+                  role="alert"
+                  className="rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 flex items-center justify-between gap-3"
+                >
+                  <div className="flex items-start gap-2.5 min-w-0">
+                    <AlertCircle
+                      className="size-[18px] text-destructive shrink-0 mt-0.5"
+                      strokeWidth={1.5}
+                      aria-hidden="true"
+                    />
+                    <p className="text-[14px] text-foreground">
+                      {error.message}
+                    </p>
+                  </div>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={onRetry}
+                    className="min-h-11 px-3 text-[13.5px] shrink-0 gap-1.5 rounded-lg"
+                  >
+                    <RotateCcw
+                      className="size-3.5"
+                      strokeWidth={1.5}
+                      aria-hidden="true"
+                    />
+                    <span>Retry</span>
+                  </Button>
+                </div>
+              )}
+            </div>
           </div>
         )}
       </div>
