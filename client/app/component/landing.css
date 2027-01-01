@@ -1,0 +1,612 @@
+@import '@fontsource-variable/geist';
+@import '@fontsource/instrument-serif/latin-400-italic.css';
+@import '@fontsource/caveat/latin-500.css';
+
+.kl {
+  --ink: #181a17;
+  --sub: #60645c;
+  --bg: #fbfcf8;
+  --paper: white;
+  --rule: #dedfd7;
+  --lime: #c0fa44;
+  --signal: #83bc12;
+  --shade: #f0f2eb;
+  --grid: #4146270c;
+  --shadow: 0 18px 38px -12px #27311522, 0 3px 6px #2f3d1310;
+  font:
+    400 16px/1.5 'Geist Variable',
+    sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  overflow: clip;
+}
+.dark .kl {
+  --ink: #f5f6f1;
+  --sub: #a9aea7;
+  --bg: #101210;
+  --paper: #1d201d;
+  --rule: #343934;
+  --signal: #bdf54a;
+  --shade: #171a17;
+  --grid: #e5ffda0a;
+  --shadow: 0 16px 44px #0005, 0 2px 8px #0004;
+}
+.kl :is(header, footer, .kl-demo, .kl-faq) {
+  width: min(88%, 1140px);
+  margin: auto;
+}
+.kl
+  :where(
+    header,
+    footer,
+    nav,
+    header > div,
+    .kl-intro > div,
+    .kl-options,
+    .kl-end
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+.kl :is(header, footer) {
+  height: 88px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.kl-brand,
+.kl footer a,
+.kl-btn,
+.kl-preview button,
+.kl small {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.kl-brand {
+  font-size: 24px;
+  letter-spacing: -1.2px;
+  font-weight: 640;
+}
+.kl-brand svg {
+  color: var(--signal);
+}
+.kl header > div,
+.kl footer a:last-child {
+  margin-left: auto;
+}
+.kl header > div {
+  gap: 18px;
+}
+.kl nav {
+  margin-left: 34px;
+}
+.kl nav,
+.kl footer a:not(.kl-brand) {
+  color: var(--sub);
+}
+.kl a:hover:not(.kl-btn) {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.kl a.kl-brand:hover {
+  text-decoration: none;
+}
+.kl button,
+.kl summary {
+  cursor: pointer;
+}
+.kl :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+.kl-btn {
+  background: var(--lime);
+  color: #14180a;
+  border-radius: 10px;
+  padding: 0 21px;
+  height: 49px;
+  letter-spacing: -0.3px;
+  font-weight: 540;
+  font-size: 15px;
+  transition:
+    transform 0.22s,
+    box-shadow 0.22s;
+}
+.kl-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+.kl header .kl-btn {
+  height: 40px;
+  padding: 0 15px;
+  font-size: 14px;
+}
+.kl-secondary {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+}
+.kl-hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(600px, 80svh, 840px);
+  isolation: isolate;
+}
+.kl-hero:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(transparent, #000 16%, #000 80%, transparent);
+}
+.kl-intro {
+  text-align: center;
+  margin-bottom: 3%;
+}
+.kl h1,
+.kl h2 {
+  font-weight: 480;
+  letter-spacing: -0.066em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.kl h1 {
+  font-size: clamp(56px, 6.35vw, 102px);
+}
+.kl em {
+  position: relative;
+  font:
+    italic 1.12em/0.95 'Instrument Serif',
+    serif;
+  letter-spacing: -0.035em;
+}
+.kl em svg {
+  position: absolute;
+  left: 0;
+  width: 104%;
+  bottom: 0;
+  height: 0.17em;
+  color: var(--signal);
+  transform: rotate(-2deg);
+  z-index: -1;
+}
+.kl-intro p {
+  max-width: 460px;
+  margin: 32px auto;
+  color: var(--sub);
+  font-size: clamp(17px, 1.4vw, 20px);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.kl-intro > div {
+  gap: 12px;
+  justify-content: center;
+}
+.kl-desk {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  max-width: 1600px;
+  z-index: -1;
+  font-size: clamp(11px, 1.05vw, 17px);
+}
+.kl-paper {
+  position: absolute;
+  border-radius: 1em;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  padding: 1.4em;
+  rotate: var(--tilt);
+  transition:
+    rotate 0.3s,
+    translate 0.3s;
+}
+.kl-paper:hover {
+  rotate: 0deg;
+  translate: 0 -7px;
+}
+.kl small {
+  font-size: 0.87em;
+  color: var(--sub);
+  font-family: 'Geist Variable', sans-serif;
+}
+.kl-contract {
+  left: 3%;
+  top: 14%;
+  width: 16em;
+  --tilt: -10deg;
+  color: var(--sub);
+}
+.kl-contract strong,
+.kl-chart strong {
+  display: block;
+  color: var(--ink);
+  margin: 0.8em 0 0.35em;
+  font-weight: 560;
+}
+.kl-contract mark {
+  background: color-mix(in srgb, var(--lime) 35%, transparent);
+  color: var(--ink);
+}
+.kl-clip {
+  position: absolute;
+  top: -1.45em;
+  right: 1em;
+  color: #999e97;
+  rotate: -34deg;
+  filter: drop-shadow(1px 2px 1px #0003);
+}
+.kl-chart {
+  right: 4%;
+  top: 13%;
+  width: 14.6em;
+  --tilt: 9deg;
+}
+.kl-chart strong {
+  margin: 0.12em 0;
+  font-size: 1.65em;
+  letter-spacing: -0.04em;
+}
+.kl-chart span {
+  font-size: 0.56em;
+  color: var(--sub);
+  letter-spacing: 0;
+}
+.kl-chart div {
+  height: 4.4em;
+  display: flex;
+  align-items: end;
+  gap: 4%;
+}
+.kl-chart i {
+  flex: 1;
+  border-radius: 2px;
+  background: var(--rule);
+}
+.kl-chart i:nth-last-child(-n + 3) {
+  background: var(--lime);
+}
+.kl-note {
+  left: 11%;
+  bottom: 14%;
+  --tilt: 7deg;
+  border: none;
+  border-radius: 2px;
+  background: linear-gradient(#b7ee48 18%, #ceff6a 19%, #ddff94);
+  color: #20280d;
+  font:
+    500 1.85em/1 'Caveat',
+    cursive;
+  padding: 0.8em 0.9em 0.4em;
+  text-align: center;
+}
+.kl-note svg {
+  margin: auto;
+}
+.kl-source {
+  bottom: 18%;
+  right: 7%;
+  --tilt: -7deg;
+  font-weight: 520;
+}
+.kl-source svg {
+  color: var(--signal);
+  margin-bottom: 0.45em;
+}
+.kl-source small {
+  display: block;
+  margin-top: 0.45em;
+  font-weight: 400;
+}
+.kl h2 {
+  font-size: clamp(42px, 4.4vw, 68px);
+}
+.kl-demo,
+.kl-faq {
+  padding: 92px 0;
+  border-top: 1px solid var(--rule);
+}
+.kl-demo h2 {
+  text-align: center;
+}
+.kl-options {
+  justify-content: center;
+  margin: 32px auto 50px;
+  gap: 6px;
+}
+.kl-options button,
+.kl-preview button {
+  font-size: 14px;
+  border-radius: 9px;
+  padding: 11px 17px;
+  font-weight: 500;
+}
+.kl-options button:hover,
+.kl-preview button {
+  background: var(--shade);
+}
+.kl-options button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.kl-preview,
+.kl-faq {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: 6%;
+}
+.kl-preview {
+  width: min(100%, 990px);
+  margin: auto;
+}
+.kl-preview h3 {
+  font-size: clamp(23px, 2.2vw, 32px);
+  letter-spacing: -0.04em;
+  margin: 12px 0;
+}
+.kl-preview p,
+.kl-faq p {
+  color: var(--sub);
+  line-height: 1.65;
+}
+.kl-preview button {
+  margin-top: 24px;
+  border: 1px solid var(--rule);
+}
+.kl-preview button:is(:hover, [aria-pressed='true']) {
+  background: var(--lime);
+  color: #14180a;
+}
+.kl-preview article {
+  padding: 7%;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  font:
+    18px/1.6 Georgia,
+    serif;
+}
+.kl-preview article small {
+  display: flex;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 16px;
+  font-size: 14px;
+}
+.kl-preview article span {
+  margin-left: auto;
+}
+.kl-preview article h3 {
+  font-family: Georgia, serif;
+  letter-spacing: -0.02em;
+  font-size: 24px;
+}
+.kl-preview mark {
+  color: inherit;
+  background: linear-gradient(var(--lime), var(--lime)) no-repeat left / 0% 100%;
+  transition: background-size 0.45s;
+}
+.kl-preview mark.active {
+  background-size: 100% 100%;
+  color: #14180a;
+}
+.dark .kl-preview mark {
+  background-image: linear-gradient(#415921, #415921);
+  color: inherit;
+}
+.kl-faq {
+  align-items: start;
+}
+.kl-faq details {
+  border-bottom: 1px solid var(--rule);
+}
+.kl-faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: -0.025em;
+  padding: 21px 0;
+  font-size: 18px;
+}
+.kl-faq summary::-webkit-details-marker {
+  display: none;
+}
+.kl-faq summary svg {
+  flex: none;
+  transition: rotate 0.25s;
+}
+.kl-faq details[open] svg {
+  rotate: 45deg;
+}
+.kl-faq p {
+  padding: 0 32px 24px 0;
+}
+.kl-end {
+  justify-content: center;
+  background: var(--shade);
+  flex-direction: column;
+  padding: 80px 16px;
+  text-align: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kl-paper,
+  .kl-preview article {
+    animation: kl-enter 0.65s ease-out both;
+  }
+  .kl em svg {
+    animation: kl-draw 0.52s 0.35s both;
+  }
+  @supports (animation-timeline: view()) {
+    .kl-desk {
+      animation: kl-drift linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+@keyframes kl-drift {
+  to {
+    scale: 0.8;
+    translate: 0 15%;
+    opacity: 0;
+  }
+}
+@keyframes kl-enter {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
+@keyframes kl-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@media (max-width: 900px) {
+  .kl nav {
+    display: none;
+  }
+  .kl-contract {
+    left: -4%;
+  }
+  .kl-chart {
+    right: -3%;
+  }
+  .kl-note {
+    left: 5%;
+    bottom: 7%;
+  }
+  .kl-source {
+    bottom: 8%;
+    right: 3%;
+  }
+  .kl-intro p {
+    max-width: 360px;
+  }
+}
+@media (max-width: 740px) {
+  .kl :is(header, footer) {
+    gap: 12px;
+    width: 92%;
+    height: 72px;
+    font-size: 13px;
+  }
+  .kl-brand {
+    font-size: 20px;
+    gap: 4px;
+  }
+  .kl-brand svg {
+    width: 24px;
+  }
+  .kl header > div {
+    gap: 10px;
+  }
+  .kl header .kl-btn {
+    font-size: 13px;
+    padding: 0 11px;
+  }
+  .kl header .kl-btn svg,
+  .kl footer a:nth-child(2) {
+    display: none;
+  }
+  .kl-hero {
+    min-height: clamp(636px, 85svh, 730px);
+  }
+  .kl h1 {
+    font-size: clamp(38px, 11vw, 63px);
+  }
+  .kl-intro {
+    margin: 0;
+  }
+  .kl-intro p {
+    font-size: 16px;
+    margin: 24px auto;
+    max-width: min(87%, 360px);
+  }
+  .kl-btn {
+    font-size: 14px;
+    padding: 0 13px;
+    height: 45px;
+    gap: 6px;
+  }
+  .kl-desk {
+    font-size: 9px;
+  }
+  .kl-contract {
+    left: 5%;
+    top: 4%;
+  }
+  .kl-chart {
+    right: 6%;
+    top: 5%;
+  }
+  .kl-source {
+    bottom: 8%;
+    right: 7%;
+    font-size: 11px;
+  }
+  .kl-note {
+    left: 10%;
+    bottom: 6%;
+    font-size: 20px;
+  }
+  .kl-preview,
+  .kl-faq {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .kl-demo,
+  .kl-faq,
+  .kl-end {
+    padding-block: 56px;
+  }
+  .kl-options {
+    gap: 0;
+    margin: 24px auto 32px;
+  }
+  .kl-options button {
+    padding: 12px 9px;
+    font-size: 13px;
+  }
+  .kl-preview article {
+    font-size: 16px;
+  }
+  .kl-faq summary {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kl * {
+    transition: none !important;
+  }
+}
+@media (max-width: 360px) {
+  .kl header > div {
+    gap: 5px;
+  }
+  .kl header .kl-btn {
+    padding: 0 7px;
+  }
+  .kl-desk {
+    font-size: 8px;
+  }
+  .kl-intro > div {
+    gap: 7px;
+  }
+  .kl-options button {
+    padding-inline: 6px;
+  }
+}
