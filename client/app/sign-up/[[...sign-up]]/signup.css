@@ -1,0 +1,188 @@
+.signup-page {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+.signup-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(ellipse 50% 80% at 78% 50%, black 40%, transparent);
+}
+
+.signup-main {
+  width: min(88%, 1280px);
+  margin: auto;
+  padding: 3rem 0 6rem;
+  display: grid;
+  grid-template-columns: 47% 53%;
+  align-items: center;
+}
+
+.signup-form {
+  padding-right: 4%;
+  min-width: 0;
+}
+
+.signup-form h1 {
+  font-size: clamp(2rem, 4.35vw, 4rem);
+  font-weight: 650;
+  letter-spacing: -.055em;
+  line-height: 1.12;
+}
+
+.signup-form em {
+  font: italic 1.16em/1 'Instrument Serif', serif;
+  letter-spacing: -.025em;
+  color: #547a09;
+}
+
+.dark .signup-form em { color: var(--signal); }
+
+.signup-form > p {
+  max-width: min(90%, 23em);
+  margin: 1.2rem 0 2.5rem;
+  color: var(--sub);
+  font-size: clamp(1rem, 1.5vw, 1.35rem);
+  text-wrap: balance;
+}
+
+.signup-preview {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 1.16;
+  filter: drop-shadow(0 24px 22px #0002);
+}
+
+.signup-report {
+  position: absolute;
+  inset: 4% 31% 4% 8%;
+  padding: 9% 5% 5%;
+  background: linear-gradient(135deg, #fffefa, #e6e2da);
+  box-shadow: 0 2px #bcb9b2, 0 5px #eeeae2, 0 7px #bcb9b2, 0 12px 16px #0003;
+  transform: rotate(-8deg);
+  color: #191917;
+}
+
+.signup-clip {
+  position: absolute;
+  top: -5%;
+  left: 9%;
+  width: 12%;
+  transform: rotate(22deg);
+  filter: drop-shadow(2px 2px 1px #0006);
+}
+
+.signup-report strong {
+  display: block;
+  border-bottom: 1px solid;
+  font-size: 6.6cqw;
+  letter-spacing: -.06em;
+  padding-bottom: 1.5cqw;
+}
+
+.signup-lines {
+  height: 10cqw;
+  width: 68%;
+  margin: 3cqw 0 1cqw;
+  background: repeating-linear-gradient(#19191730 0 1.3cqw, transparent 1.3cqw 3.6cqw);
+  clip-path: polygon(0 0,100% 0,100% 60%,70% 60%,70% 100%,0 100%);
+}
+
+.signup-report mark {
+  font-size: 2.95cqw;
+  font-weight: 650;
+  padding: .5cqw 1cqw;
+  background: var(--lime);
+  border-radius: .4cqw;
+}
+
+.signup-chart {
+  display: flex;
+  align-items: end;
+  justify-content: space-evenly;
+  border: solid currentColor;
+  border-width: 0 0 1px 1px;
+  height: 20cqw;
+  margin-top: 4cqw;
+}
+
+.signup-chart span {
+  width: 12%;
+  background: currentColor;
+  border-radius: .4cqw .4cqw 0 0;
+}
+
+.signup-answer {
+  position: absolute;
+  top: 29%;
+  right: -3%;
+  background: linear-gradient(120deg, #20221f, #101210);
+  border: 1px solid #484b45;
+  color: white;
+  padding: 4cqw;
+  border-radius: 4cqw;
+  box-shadow: 0 16px 28px #0004;
+  font-size: 4cqw;
+  letter-spacing: -.035em;
+}
+
+.signup-answer strong {
+  display: block;
+  margin: 2cqw 0;
+  font-weight: 600;
+}
+
+.signup-answer span {
+  display: inline-block;
+  vertical-align: middle;
+  border-radius: 2em;
+  background: var(--lime);
+  color: #101210;
+  font-size: 2.4cqw;
+  font-weight: 600;
+  letter-spacing: -.02em;
+  padding: 1cqw 2cqw;
+}
+
+.signup-answer svg:last-child {
+  display: inline-block;
+  width: 7cqw;
+  margin: -3cqw 0 0 1cqw;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .signup-answer { animation: signup-float 5s ease-in-out infinite alternate; }
+  .signup-report mark { animation: signup-highlight 1s ease-out both; }
+}
+
+@keyframes signup-float {
+  to { transform: translateY(-8px); }
+}
+
+@keyframes signup-highlight {
+  from { background-color: transparent; }
+}
+
+@media (max-width: 900px) {
+  .signup-main {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 420px;
+    gap: 2rem;
+    padding: 2rem 0;
+  }
+
+  .signup-form { padding-right: 0; }
+  .signup-form h1 { font-size: clamp(1.9rem, 9.2vw, 2.75rem); }
+  .signup-form > p { max-width: 100%; margin: 1rem 0 1.75rem; }
+  .signup-page::before { mask-image: linear-gradient(transparent 40%, black); }
+  .signup-preview { width: 95%; margin: auto; }
+}

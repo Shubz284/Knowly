@@ -1,6 +1,7 @@
 'use client'
 
 import { useSyncExternalStore } from 'react'
+import { useParams } from 'next/navigation'
 import { SignIn, SignUp, UserButton } from '@clerk/nextjs'
 
 const emptySubscribe = () => () => {}
@@ -132,13 +133,14 @@ export function SafeSignIn() {
 }
 
 export function SafeSignUp() {
+  const isStart = !useParams()['sign-up']
   const isClient = useIsClient()
   const isDark = useIsDark()
 
   if (!isClient) {
     return (
       <div
-        className="w-full max-w-[400px] h-[420px] rounded-xl border border-border bg-card animate-pulse"
+        className="w-full max-w-[400px] h-14 rounded-xl bg-[var(--shade)] motion-safe:animate-pulse"
         aria-hidden="true"
       />
     )
@@ -150,7 +152,24 @@ export function SafeSignUp() {
       routing="path"
       path="/sign-up"
       signInUrl="/sign-in"
-      appearance={getClerkAppearance(isDark)}
+      appearance={{
+        variables: {
+          ...getClerkAppearance(isDark).variables,
+          fontFamily: "'Geist Variable', sans-serif",
+        },
+        elements: {
+          header: isStart ? 'hidden!' : '',
+          rootBox: 'w-full! max-w-[420px]!',
+          cardBox: 'w-full! bg-transparent! shadow-none! border-none!',
+          card: 'p-0! bg-transparent! shadow-none!',
+          socialButtonsBlockButton: 'min-h-14! rounded-xl! bg-white! text-[#181a17]! border! border-[#dedfd7]! hover:bg-[#f1f4eb]!',
+          socialButtonsBlockButtonText: 'text-base! text-[#181a17]! font-semibold!',
+          footer: 'bg-none! bg-transparent! px-0!',
+          footerAction: 'justify-start! px-0!',
+          footerActionText: 'text-[var(--ink)]! text-base!',
+          footerActionLink: 'text-[#476907]! dark:text-[var(--lime)]! text-base! font-semibold! hover:underline!',
+        },
+      }}
     />
   )
 }
